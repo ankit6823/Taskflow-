@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Simple Python Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="app-title">
+        <header class="header">
+          <div>
+            <p class="eyebrow">Python + Flask</p>
+            <h1 id="app-title">TaskFlow</h1>
+            <p class="subtitle">A clean, light-themed task manager backed by SQLite.</p>
+          </div>
+          <span class="counter" id="task-counter">0 active</span>
+        </header>
+
+        <form class="task-form" id="task-form">
+          <input
+            id="task-title"
+            name="title"
+            type="text"
+            maxlength="200"
+            placeholder="What needs to get done?"
+            aria-label="Task title"
+            required
+          />
+          <select id="task-priority" name="priority" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn-primary">Add Task</button>
+        </form>
+
+        <p class="error-banner" id="error-banner" role="alert" hidden></p>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="active">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+        <p class="empty-state" id="empty-state" hidden>No tasks in this view yet.</p>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

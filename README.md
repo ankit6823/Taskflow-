@@ -11,8 +11,10 @@ A simple light-themed Python web app built with Flask and SQLite.
 
 ## Run Locally
 
-```powershell
-python app.py
+```bash
+docker build -t myapp:v2 .
+docker run -d -p 5000:5000 --name myapp myapp:v2
+curl http://localhost:5000/health
 ```
 
 Then open http://127.0.0.1:5000 in your browser.
